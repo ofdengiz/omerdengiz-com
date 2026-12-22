@@ -41,7 +41,7 @@ export const projects: Project[] = [
     summary:
       'Two sites, two client organizations, one shared MSP edge, extended to AWS with a Terraform-provisioned Kubernetes cluster.',
     detail:
-      'Site 2 (17 VMs on Proxmox) was designed, built and run end to end: Active Directory and Samba AD tenants, eight VLANs behind OPNsense, an isolated iSCSI SAN, Veeam with offsite copy over a site-to-site VPN, and an AWS extension running a kubeadm cluster behind Caddy TLS, all in Terraform. Site 1, the on-premises site, was delivered with the team.',
+      'Site 2 (17 VMs on Proxmox) was designed, built and run end to end: Active Directory and Samba AD tenants, management, LAN and DMZ networks separated behind OPNsense, isolated iSCSI storage networks, Veeam with offsite copy over a site-to-site VPN, and an AWS extension running a kubeadm cluster behind Caddy TLS, all in Terraform. Site 1, the on-premises site, was delivered with the team.',
     context: 'Algonquin College capstone',
     period: 'Jan – Apr 2026',
     stack: [
@@ -78,9 +78,9 @@ export const projects: Project[] = [
     sheet: '03',
     title: 'Spring PetClinic CI/CD on AWS EKS',
     summary:
-      'Jenkins pipelines that build once and promote the same versioned Helm chart through nightly, QA, staging and production on AWS.',
+      'Jenkins pipelines for nightly, QA, staging and production that build the services, push images to ECR and deploy versioned Helm charts on AWS.',
     detail:
-      'Maven builds, images in AWS ECR, versioned Helm charts in an S3 chart repository, Selenium tests on disposable kubeadm clusters, EKS and Rancher-managed environments, and Prometheus and Grafana monitoring.',
+      'Maven builds, images in AWS ECR, versioned Helm charts in an S3 chart repository, nightly Selenium tests on disposable kubeadm clusters, EKS and Rancher-managed environments, and Prometheus and Grafana monitoring.',
     context: 'Nioyatech LLC · Spring PetClinic',
     stack: [
       'Jenkins', 'AWS EKS', 'Helm', 'ECR', 'Rancher', 'Terraform', 'Ansible', 'Maven', 'Docker',

@@ -259,6 +259,15 @@ for name, blob in [('site', site), ('github', gh), ('repo README', repo)]:
 check('evrensel', 'ozet ag becerilerini adiyla anlatiyor',
       all(k in home for k in ['Cisco routing and switching', 'VLAN segmentation', 'site-to-site VPNs']))
 
+print("\n=== 17. RAPOR VE REPO ILE DOGRULANAN IDDIALAR " + "="*24)
+# Teknik rapor Tablo 10: Site 2'de OPNsense arkasinda bes ag, disinda iki SAN
+# agi var. PetClinic'te her ortamin boru hatti kendi imajini derliyor.
+for name, blob in [('site', site), ('github', gh)]:
+    hit = [x for x in ['eight VLAN', '8 VLAN', 'eight internal',
+                       'build once and promote the same', 'rather than rebuilding']
+           if x.lower() in blob.lower()]
+    check('kaynak', f'{name}: raporla veya repoyla celisen iddia yok', not hit, f'bulunan: {hit}')
+
 print("\n" + "="*70)
 if findings:
     print(f"{len(findings)} BULGU:")

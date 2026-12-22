@@ -44,8 +44,8 @@ metrics:
   - value: "17"
     label: Virtual machines
     note: Site 2
-  - value: "8"
-    label: VLAN segments
+  - value: "7"
+    label: Network segments
     note: MSP · LAN · DMZ · SAN
   - value: "2"
     label: Client tenants
@@ -129,8 +129,8 @@ on-premises site, was delivered collaboratively.
 ## The MSP boundary
 
 A single OPNsense instance, `msp-gateway`, carries the WAN edge and anchors
-eight internal segments: a shared management network, a LAN and a DMZ for each
-tenant, and two isolated storage bridges.
+five internal networks: a shared management segment, and a LAN and a DMZ for
+each tenant. Two isolated storage bridges sit outside its routed path.
 
 Segmentation here is not only a security control. It is also a triage aid. Each
 network tells a support engineer where to look first. If the problem is on the
