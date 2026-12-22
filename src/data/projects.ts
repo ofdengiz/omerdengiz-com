@@ -78,12 +78,12 @@ export const projects: Project[] = [
     sheet: '03',
     title: 'Spring PetClinic CI/CD on AWS EKS',
     summary:
-      'Jenkins pipelines that build once and promote the same artifact through dev, staging and production on AWS EKS.',
+      'Jenkins pipelines that build once and promote the same versioned Helm chart through nightly, QA, staging and production on AWS.',
     detail:
-      'Deployed with Helm charts and observed through Prometheus and Grafana, with Maven builds, images in AWS ECR, artefacts in Nexus, Rancher-managed clusters and Selenium tests.',
-    context: 'Self-directed · Spring PetClinic',
+      'Maven builds, images in AWS ECR, versioned Helm charts in an S3 chart repository, Selenium tests on disposable kubeadm clusters, EKS and Rancher-managed environments, and Prometheus and Grafana monitoring.',
+    context: 'Nioyatech LLC · Spring PetClinic',
     stack: [
-      'Jenkins', 'AWS EKS', 'Helm', 'ECR', 'Rancher', 'Nexus', 'Maven', 'Docker',
+      'Jenkins', 'AWS EKS', 'Helm', 'ECR', 'Rancher', 'Terraform', 'Ansible', 'Maven', 'Docker',
       'Selenium', 'Prometheus', 'Grafana',
     ],
     caseStudy: '/projects/petclinic',
@@ -96,7 +96,7 @@ export const projects: Project[] = [
       'An Application Load Balancer and Auto Scaling group across availability zones, with RDS MySQL in private subnets and CloudFront at the edge.',
     detail:
       'Application Load Balancer fronting an Auto Scaling Group across public and private subnets, RDS MySQL isolated in private subnets, S3 and DynamoDB for media and state, CloudFront for edge delivery, and ACM-issued TLS.',
-    context: 'Self-directed AWS reference build',
+    context: 'Nioyatech LLC · AWS blog application',
     stack: [
       'AWS VPC', 'ALB', 'Auto Scaling', 'EC2', 'RDS MySQL', 'S3', 'DynamoDB',
       'Lambda', 'CloudFront', 'Route 53', 'ACM',

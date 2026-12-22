@@ -86,7 +86,7 @@ export const roles: Role[] = [
     startISO: '2025-09',
     endISO: '2025-12',
     bullets: [
-      'Monitored distributed systems and triaged incidents through ServiceNow alongside senior engineers.',
+      'Monitored distributed systems and triaged incidents through ServiceNow alongside senior engineers, documenting resolutions.',
       'Built a Python proof of concept that extracts device inventory from vendor APIs against a validation schema, laying the groundwork to retire manual tracking.',
       'Maintained internal runbooks and wiki procedures, shortening onboarding for new team members.',
     ],
@@ -104,10 +104,11 @@ export const roles: Role[] = [
     // closest thing in this role to the operations work being targeted.
     bullets: [
       'Authored Ansible playbooks and roles for configuration, patching and compliance baselines across 30+ Linux servers.',
-      'Provisioned three multi-tier AWS environments (EC2, VPC, IAM, S3, RDS, Lambda, EKS) with Terraform and CloudFormation as reusable patterns.',
-      'Built Jenkins and Git CI/CD pipelines for 20+ microservices, deploying containerized workloads to Kubernetes with zero-downtime releases.',
+      'Provisioned three multi-tier AWS environments (VPC, EC2, RDS, EKS) with Terraform and CloudFormation.',
+      'Built Jenkins CI/CD pipelines for 20+ microservices with zero-downtime releases to Kubernetes.',
+      'Set up Prometheus and Grafana monitoring and traced failing pods and database connections through logs and metrics.',
     ],
-    stack: ['AWS', 'Terraform', 'CloudFormation', 'Ansible', 'Jenkins', 'Docker', 'Kubernetes'],
+    stack: ['AWS', 'Terraform', 'CloudFormation', 'Ansible', 'Jenkins', 'Kubernetes', 'Prometheus', 'Grafana'],
   },
 ];
 
@@ -165,7 +166,7 @@ export const certifications: Certification[] = [
 ];
 
 export const languages = [
-  { name: 'English', level: 'Professional' },
+  { name: 'English', level: 'Fluent' },
   { name: 'Turkish', level: 'Native' },
-  { name: 'Mandarin Chinese', level: 'Advanced (HSK 6)' },
+  { name: 'Mandarin Chinese', level: 'Fluent (HSK 6)' },
 ];

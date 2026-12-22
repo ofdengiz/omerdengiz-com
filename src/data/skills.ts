@@ -1,19 +1,9 @@
 /**
  * skills.ts: the source for the PortMatrix (patch-panel) component.
  *
- * SOURCE OF TRUTH: Omer_Dengiz_Resume.pdf (revision 2026-09-23), TECHNICAL
- * SKILLS block, transcribed verbatim and in the same order, including the
- * group names.
- *
- * The groups changed shape in this revision. They used to be split by tooling
- * layer (Cloud & DevOps / Systems & Platforms / Networking & Security /
- * Scripting & Automation); they are now split by what an operations team
- * actually owns: automation, the machines, the network, and the software
- * running on top. That reordering is deliberate and belongs on both surfaces.
- *
- * If a tool appears here but not on the resume, or the reverse, the two
- * surfaces have drifted and one of them is lying to a recruiter. Treat any
- * edit here as an edit to the resume too.
+ * Follows the TECHNICAL SKILLS block of the resume (revision 2026-12): same
+ * groups, same order. A tool listed on one and not the other means the two
+ * have drifted, so treat any edit here as an edit to the resume too.
  */
 
 export interface SkillGroup {
@@ -26,38 +16,48 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    name: 'Networking',
-    code: 'NW',
-    items: [
-      'Cisco IOS', 'Routing and switching', 'OSPF', 'VLANs and IPv4 subnetting',
-      'TCP/IP', 'DNS', 'DHCP', 'OPNsense firewalls', 'NAT and access rules',
-      'OpenVPN site-to-site', 'TLS and OpenSSL', 'Wireshark', 'tcpdump',
-    ],
-  },
-  {
     name: 'Systems',
     code: 'SY',
     items: [
-      'Windows Server 2019/2022', 'Active Directory', 'Group Policy', 'Samba AD',
-      'LDAP', 'Kerberos', 'SSSD', 'Ubuntu', 'RHEL', 'Proxmox VE', 'VMware',
-      'iSCSI SAN', 'RAID', 'Veeam backup and restore',
+      'Windows Server 2019/2022', 'Active Directory', 'Group Policy', 'DNS',
+      'DHCP', 'Microsoft SQL Server', 'Hyper-V', 'VMware', 'Proxmox VE',
+      'Veeam backup and restore', 'iSCSI SAN', 'RAID', 'Samba AD', 'LDAP',
+      'Kerberos', 'SSSD', 'Ubuntu', 'RHEL',
     ],
   },
   {
-    name: 'Cloud & DevOps',
-    code: 'CD',
+    name: 'Networking & Security',
+    code: 'NS',
     items: [
-      'AWS EC2', 'VPC', 'IAM', 'S3', 'RDS', 'Route 53', 'EKS', 'CloudFront',
-      'CloudWatch', 'Terraform', 'Ansible', 'Docker', 'Kubernetes (kubeadm, EKS)',
-      'Helm', 'Jenkins', 'Git', 'CI/CD',
+      'Cisco IOS', 'Routing and switching', 'OSPF', 'VLANs and IPv4 subnetting',
+      'TCP/IP', 'OPNsense firewalls', 'NAT and access rules',
+      'OpenVPN site-to-site', 'TLS and OpenSSL', 'IAM', 'Wireshark', 'tcpdump',
     ],
   },
   {
-    name: 'Scripting & Services',
-    code: 'SS',
+    name: 'Cloud',
+    code: 'CL',
     items: [
-      'Python', 'Bash', 'PowerShell', 'SQL', 'nginx', 'Caddy', 'Tomcat',
-      'Prometheus', 'Grafana', 'ServiceNow',
+      'AWS EC2', 'VPC', 'ALB', 'IAM', 'S3', 'RDS', 'Route 53', 'EKS', 'ECR',
+      'Lambda', 'CloudFront', 'CloudWatch', 'Azure VMs', 'VNet', 'AKS',
+      'Blob Storage', 'Entra ID',
+    ],
+  },
+  {
+    name: 'DevOps & IaC',
+    code: 'DI',
+    items: [
+      'Terraform', 'CloudFormation', 'Ansible', 'Docker',
+      'Kubernetes (kubeadm, EKS, Rancher)', 'Helm', 'Jenkins', 'Git', 'Maven',
+      'CI/CD',
+    ],
+  },
+  {
+    name: 'Monitoring, ITSM & Scripting',
+    code: 'MS',
+    items: [
+      'ServiceNow', 'Prometheus', 'Grafana', 'PowerShell', 'Bash', 'Python',
+      'SQL', 'MySQL', 'nginx', 'Caddy', 'Tomcat',
     ],
   },
 ];

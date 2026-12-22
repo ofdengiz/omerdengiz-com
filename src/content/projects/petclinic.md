@@ -3,16 +3,17 @@ sheet: "03"
 order: 3
 title: Spring PetClinic CI/CD on AWS EKS
 summary: >-
-  Jenkins pipelines that build once and promote the same artifact through
-  dev, staging and production on AWS EKS.
-context: Self-directed · Spring PetClinic
+  Jenkins pipelines that build once and promote the same versioned Helm chart
+  through nightly, QA, staging and production on AWS.
+context: Nioyatech LLC · Spring PetClinic
 stack:
   - Jenkins
   - AWS EKS
   - Helm
   - ECR
   - Rancher
-  - Nexus
+  - Terraform
+  - Ansible
   - Maven
   - Docker
   - Selenium
@@ -28,9 +29,9 @@ cells:
     value: AWS EKS
     accent: true
 metrics:
-  - value: "3"
-    label: Environments
-    note: dev · staging · prod
+  - value: "4"
+    label: Pipelines
+    note: nightly · QA · staging · prod
   - value: "2"
     label: Test gates
     note: Maven · Selenium
@@ -38,10 +39,10 @@ metrics:
 notes:
   - title: Promotion is a pipeline concern, not a deploy script
     body: >-
-      The same artefact moves through dev, staging, and production rather than
-      being rebuilt per environment. If a build passes staging, the thing that
-      reaches production is the thing that was tested, which removes an
-      entire class of "it worked in staging" incident.
+      Each build tags its images in ECR and stamps its number into the Helm
+      chart. QA, staging and production deploy that tag and chart version
+      rather than rebuilding, so the thing that reaches production is the
+      thing that was tested.
   - title: Rancher for cluster access, not cluster magic
     body: >-
       Rancher provides a consistent management surface across clusters. It is
@@ -49,33 +50,33 @@ notes:
       the delivery path is legible from the Jenkinsfile alone.
 revisions:
   - >-
-    Move the pipeline to GitHub Actions. Jenkins was the right vehicle for
-    learning the mechanics end to end, but a self-hosted controller is
-    infrastructure to maintain for a project this size.
+    Move the pipeline to GitHub Actions. Jenkins worked well for this setup,
+    but a self-hosted controller is one more piece of infrastructure to patch
+    and maintain.
   - >-
-    Replace Nexus with ECR alone. Running two artefact stores taught the
-    difference between them, and then stopped earning its keep.
+    Store the Helm charts as OCI artefacts in ECR instead of a separate S3
+    chart repository, so images and charts live in one registry.
 ---
 
 ## What it is
 
 Spring PetClinic decomposed into microservices, with a Jenkins pipeline that
-takes a commit through build, test, image publication, and rollout to AWS EKS.
+takes a commit through build, test, image publication, and rollout to
+Kubernetes on AWS.
 
-The application is a well-known reference implementation, and that is the
-point: it removes application novelty from the exercise so the delivery
-mechanics are the actual subject.
+The application is based on Spring PetClinic. The work covered the delivery
+side end to end, from build and test through promotion and monitoring.
 
 ## The pipeline
 
-Maven builds each service and runs its unit tests. Images are tagged and
-pushed to **AWS ECR**. Deployment targets an **EKS** cluster managed through
-Rancher, with Selenium exercising the running application before a build is
-considered promotable.
+Maven builds each service and runs its unit tests. Images are tagged with the
+build number and pushed to **AWS ECR**, and the Helm chart is versioned and
+published to an S3-backed chart repository.
 
-Promotion runs across three environments on a multi-branch model, so a change
-is validated in a real deployment before it is eligible for the next stage
-(see note 1).
+The nightly pipeline builds a disposable kubeadm cluster on EC2 with Terraform
+and Ansible and runs the Selenium suite against it. The weekly QA pipeline
+deploys to **Amazon EKS**, staging runs on a Rancher-managed cluster, and
+production receives the same chart version (see note 1).
 
 ## Observability
 

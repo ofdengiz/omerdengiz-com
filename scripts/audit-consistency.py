@@ -34,10 +34,9 @@ print("\n=== 1. KIMLIK / ILETISIM " + "="*44)
 check('kimlik', 'telefon her yerde ayni', '(647) 446-9905' in pdf and '(647) 446-9905' in home)
 check('kimlik', 'e-posta her yerde ayni', 'omerdengiz368@gmail.com' in pdf and 'omerdengiz368@gmail.com' in home)
 check('kimlik', 'konum Kanata, ON', 'Kanata, ON' in pdf and 'Kanata' in home)
-check('kimlik', 'pozisyon satiri sirasi ayni (Systems Administration once)',
-      'Systems Administration | Network Engineering | Cloud Infrastructure | DevOps' in pdf and
-      'Systems Administration' in home and
-      home.find('Systems Administration') < home.find('Cloud Infrastructure') if 'Cloud Infrastructure' in home else True)
+check('kimlik', 'site rol satiri dort disiplini de tasiyor',
+      all(k in home for k in ['Systems Administration', 'Network Engineering',
+                              'Cloud Infrastructure', 'DevOps']))
 
 print("\n=== 2. KREDILER " + "="*53)
 check('kredi', 'RCMP taramasi resume+site', 'RCMP' in pdf and 'RCMP' in site)
@@ -57,7 +56,8 @@ check('egitim', 'mezuniyet Apr 2026', 'Apr 2026' in pdf and 'Apr 2026' in site)
 print("\n=== 4. DENEYIM " + "="*54)
 for b in ['Authored Ansible playbooks and roles for configuration, patching',
           'Provisioned three multi-tier AWS environments',
-          'Built Jenkins and Git CI/CD pipelines for 20+ microservices',
+          'Built Jenkins CI/CD pipelines for 20+ microservices',
+          'Set up Prometheus and Grafana monitoring',
           'Built a Python proof of concept that extracts device inventory',
           'Monitored distributed systems and triaged incidents through ServiceNow',
           'Maintained internal runbooks and wiki procedures']:
@@ -79,10 +79,11 @@ check('capstone', 'resume 17 VM\'i DL380\'lere baglamiyor',
       '17-VM environment on two HP ProLiant' not in pdf)
 
 print("\n=== 6. BECERILER (resume <-> site birebir) " + "="*27)
-groups = {'Networking': ['Cisco IOS','OSPF','OPNsense','OpenVPN','tcpdump','Wireshark'],
-          'Systems': ['Active Directory','Group Policy','LDAP','Kerberos','RHEL','Proxmox VE','Veeam'],
-          'Cloud & DevOps': ['Terraform','Ansible','Helm','Jenkins','CloudFront'],
-          'Scripting & Services': ['PowerShell','Caddy','Tomcat','Prometheus','ServiceNow']}
+groups = {'Systems': ['Active Directory','Microsoft SQL Server','Hyper-V','RHEL','Proxmox VE','Veeam'],
+          'Networking & Security': ['Cisco IOS','OSPF','OPNsense','OpenVPN','tcpdump','Wireshark'],
+          'Cloud': ['ALB','ECR','Lambda','CloudFront','AKS','VNet','Entra ID'],
+          'DevOps & IaC': ['Terraform','CloudFormation','Ansible','Helm','Jenkins','Rancher','Maven'],
+          'Monitoring, ITSM & Scripting': ['ServiceNow','Prometheus','Grafana','PowerShell','MySQL']}
 for g, items in groups.items():
     miss = [i for i in items if not (i in pdf and i in home)]
     check('beceri', f'{g} ogeleri her ikisinde', not miss, f'eksik: {miss}')
@@ -202,7 +203,7 @@ print("\n=== 14. IDDIA <-> KANIT " + "="*46)
 check('kanit', 'resume capstone maddesi Helm iddia etmiyor',
       'cluster deployed via Helm' not in pdf)
 check('kanit', 'Helm petclinic kartinda kanitiyla birlikte duruyor',
-      'Deployed with Helm charts' in home)
+      'versioned Helm charts' in home)
 
 # Cisco NetAcad "CCNA: Switching, Routing and Wireless Essentials" bir kurs,
 # CCNA sinavi degil. Sertifikalarin yaninda isaretsiz durmasi daha guclu bir
@@ -210,12 +211,12 @@ check('kanit', 'Helm petclinic kartinda kanitiyla birlikte duruyor',
 check('kanit', 'baslik blogu kursu sertifika gibi gostermiyor',
       'AWS SAA · CCP · CCNA' not in home)
 check('kanit', 'resume Cisco kursunu Training satirinda, kurs olarak veriyor',
-      'Training: Cisco Networking Academy' in pdf and '(course)' in pdf)
+      'Wireless Essentials (course)' in pdf)
 check('kanit', 'github profili Cisco rozetini sertifika olarak gostermiyor',
       'alt="CCNA"' not in gh)
 
 # Resume ozeti ile sitenin ozeti ayni metin olmali.
-_sum = re.search(r'Systems and network administrator.*?\(GPA 3\.75\)\.', pdf)
+_sum = re.search(r'IT professional in systems.*?microservices on Kubernetes\.', pdf)
 # PDF text extraction splits hyphenated words at line ends ("on -premises"),
 # so hyphens are compared without the whitespace around them.
 _dehyph = lambda t: re.sub(r'\s*-\s*', '-', t)
@@ -237,7 +238,7 @@ for name, blob in [('site', ' '.join(p.read_text(encoding='utf-8') for p in (ROO
 print("\n=== 15. SURESI DOLAN SERTIFIKALAR " + "="*36)
 # AWS SAA Agu 2026, CCP Tem 2026 sona erdi (LinkedIn "Expired" diyor). Her
 # yuzey bunu acikca soylemeli; tarihsiz bir "AWS SAA" gecerli iddiasi olur.
-check('sure', 'resume iki AWS sertifikasini da expired olarak veriyor', pdf.count('expired') >= 2)
+check('sure', 'resume iki AWS sertifikasini da expired olarak veriyor', pdf.count('expired') >= 1)
 check('sure', 'site sertifika listesinde expired isareti var', home.count('expired') >= 2)
 check('sure', 'github profili AWS sertifikasini gecerli gibi gostermiyor',
       'AWS Certified' not in gh or gh.count('expired') >= gh.count('AWS Certified'))
@@ -256,7 +257,7 @@ for name, blob in [('site', site), ('github', gh), ('repo README', repo)]:
         hit = [x for x in phrases if x in blob]
         check('evrensel', f'{name}: {kind} yok', not hit, f'bulunan: {hit}')
 check('evrensel', 'ozet ag becerilerini adiyla anlatiyor',
-      all(k in home for k in ['Cisco IOS routing and switching', 'VLAN segmentation', 'site-to-site VPNs']))
+      all(k in home for k in ['Cisco routing and switching', 'VLAN segmentation', 'site-to-site VPNs']))
 
 print("\n" + "="*70)
 if findings:

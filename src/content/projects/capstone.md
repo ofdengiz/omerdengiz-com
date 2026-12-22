@@ -79,11 +79,11 @@ notes:
   - title: The AWS extension is genuinely independent
     tone: annotate
     body: >-
-      clearroots.omerdengiz.com does not traverse the OPNsense edge, the VPN
-      tunnel, the MSP segment, or any tenant LAN. A Site 2 outage does not
-      take the public endpoint down, and a cloud failure does not imply an
-      internal problem. The trade-off is a second operational surface with its
-      own failure modes and its own on-call reasoning.
+      The public endpoint does not traverse the OPNsense edge, the VPN tunnel,
+      the MSP segment, or any tenant LAN. A Site 2 outage does not take it
+      down, and a cloud failure does not imply an internal problem. The
+      trade-off is a second operational surface with its own failure modes and
+      its own on-call reasoning.
 revisions:
   - >-
     Move TLS into cert-manager with an ingress controller. Caddy on the worker
@@ -94,8 +94,8 @@ revisions:
     teaching environment. Bootstrapping the control plane by hand was the
     point of the exercise; running it that way in production is not.
   - >-
-    Split the Terraform root into modules. The team hit merge pain near
-    deadlines exactly where module boundaries would have absorbed it.
+    Split the Terraform root into modules, so networking, IAM and compute can
+    change independently and be reused outside this environment.
   - >-
     Extend monitoring across both sites. Site 1 had a Grafana and InfluxDB
     dashboard and Site 2 had none; one observability story would have been
@@ -176,8 +176,9 @@ published at the edge (see note 2).
 
 ## The cloud extension
 
-The public service is a containerised site running on a **two-node kubeadm
-cluster** on EC2, published at `clearroots.omerdengiz.com`.
+The public service is a containerised site on a **two-node kubeadm cluster** on
+EC2, served over HTTPS for the length of the project. The Terraform, bootstrap
+scripts and manifests that build it are in the linked repository.
 
 Every AWS resource is declared in Terraform: the IAM role and instance
 profile, the security group, both instances, the Elastic IP, the Route 53

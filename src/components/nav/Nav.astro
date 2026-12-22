@@ -136,25 +136,25 @@ const { sections = [], back } = Astro.props;
     gap: var(--s-4);
   }
 
+  /*
+    Narrow viewports put the sections on their own row and drop the sheet
+    numbers. The label is what tells a reader where a link goes; keeping the
+    number instead left a bar of "01 02 03 04" with the fifth cut off.
+  */
   @media (max-width: 52rem) {
-    .nav { gap: var(--s-4); }
-    /*
-      Hidden visually, not removed. `display: none` here left each link with
-      only its sheet number, which is aria-hidden, so on narrow viewports the
-      nav links had no accessible name at all. Clipping keeps the label in the
-      accessibility tree while the number carries the visual.
-    */
-    .nav__label {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+    .nav {
+      grid-template-columns: 1fr auto;
+      gap: var(--s-2) var(--s-4);
     }
-    .nav__sheet { font-size: var(--t-small); }
-  }
-
-  @media (max-width: 36rem) {
+    .nav:has(.nav__back) { grid-template-columns: auto 1fr auto; }
+    .nav__back { justify-self: start; }
+    .nav__list {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: space-between;
+      gap: var(--s-3);
+    }
+    .nav__sheet { display: none; }
+    .nav__link { padding-block: var(--s-1); }
   }
 </style>

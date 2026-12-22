@@ -55,15 +55,9 @@ export const profile = {
    */
   clearance: 'RCMP Facility Access Security Check, Level 2 (current)',
 
-  /**
-   * Summary, transcribed from the resume (revision 2026-09-23).
-   *
-   * It leads with the capstone rather than the credential, because the
-   * hands-on infrastructure work is the strongest thing on the page and the
-   * roles being targeted care about it more than about a diploma date.
-   */
+  /** Summary, transcribed from the resume (revision 2026-12). */
   summary:
-    'Systems and network administrator with cloud and DevOps experience across on-premises, hybrid and AWS environments. Configures Cisco IOS routing and switching, VLAN segmentation, OPNsense firewalls and site-to-site VPNs; administers Windows Server 2022 Active Directory and Group Policy alongside Ubuntu and RHEL; and builds infrastructure as code with Terraform, Ansible and Kubernetes. Previous DevOps engineering covered configuration management for 30+ Linux servers and CI/CD for 20+ microservices. Computer Systems Technician – Networking graduate of Algonquin College with Honours (GPA 3.75).',
+    'IT professional in systems and network administration, cloud and DevOps across on-premises, hybrid, AWS and Azure. Administers Windows Server 2022 Active Directory, Group Policy, DNS and DHCP; manages Hyper-V, VMware and Proxmox virtualization, Microsoft SQL Server and Veeam backup; and secures networks with Cisco routing and switching, firewalls, VLAN segmentation and site-to-site VPNs. Spent 18 months as a remote DevOps engineer managing 30+ Linux servers with Ansible and CI/CD for 20+ microservices on Kubernetes.',
 
   email: 'omerdengiz368@gmail.com',
   phone: {
@@ -91,7 +85,7 @@ export const profile = {
    * site content is aligned to: it is displayed, so keep it honest.
    */
   sheet: {
-    revision: '2026.09',
+    revision: '2026.12',
     project: 'omerdengiz.com',
   },
 } as const;

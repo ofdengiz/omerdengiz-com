@@ -12,6 +12,8 @@
   html {
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
+    /* Anchor targets clear the sticky nav, which is two rows on phones. */
+    scroll-padding-block-start: 6.5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {

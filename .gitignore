@@ -72,3 +72,7 @@ npm-debug.log*
 # Personal academic records: never publish
 *transcript*
 *Transcript*
+
+# Any other personal document or recording at the repo root
+/Omer_Dengiz_*
+/*.mp4
